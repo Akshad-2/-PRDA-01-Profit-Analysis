@@ -1,0 +1,30 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Database credentials
+.env
+.env.*
+!.env.example
+
+# Private datasets
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained models
+*.pkl
+*.joblib
+
+# Power BI files
+*.pbix
+
+# Temporary files
+.DS_Store
+Thumbs.db
