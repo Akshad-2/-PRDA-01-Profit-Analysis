@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import joblib
 
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, KFold, cross_val_score
 from sklearn.linear_model import LinearRegression
 
 from sklearn.metrics import (
@@ -39,6 +39,21 @@ target = "profit"
 
 X = df[features]
 y = df[target]
+
+# 5-Fold Cross Validation
+cv = KFold(n_splits=5, shuffle=True, random_state=42)
+
+cv_scores = cross_val_score(
+    LinearRegression(),
+    X,
+    y,
+    cv=cv,
+    scoring="r2"
+)
+
+print("\n5-Fold CV R2 Scores:", cv_scores)
+print("Mean CV R2:", round(cv_scores.mean(), 4))
+print("Std CV R2:", round(cv_scores.std(), 4))
 
 # 4. Verify data
 if X.isnull().any().any() or y.isnull().any():
@@ -188,6 +203,19 @@ plt.close()
 final_model = LinearRegression()
 
 final_model.fit(X, y)
+
+# 16A. Export final model coefficients
+final_coefficients = pd.DataFrame({
+    "Feature": ["Intercept"] + features,
+    "Coefficient": [final_model.intercept_, *final_model.coef_]
+})
+
+final_coefficients.to_csv(
+    OUTPUT_DIR / "final_model_coefficients.csv",
+    index=False
+)
+
+print("\nFinal model coefficients saved successfully!")
 
 # 17. Save final trained model
 joblib.dump(
