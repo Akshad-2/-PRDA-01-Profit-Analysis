@@ -52,4 +52,5 @@ The assignment describes data from 50 startups located in:
 In Progress
 
 ## Author
-Your Name
+Akshad Ganvir
+
