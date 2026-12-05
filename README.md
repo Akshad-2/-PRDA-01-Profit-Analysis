@@ -49,7 +49,19 @@ The assignment describes data from 50 startups located in:
 - presentation/: Final presentation
 
 ## Project Status
-In Progress
+
+Completed
+
+All project objectives have been completed, including:
+- Data extraction using MySQL
+- Data cleaning and preprocessing
+- Exploratory Data Analysis (EDA)
+- Multiple Linear Regression
+- Model evaluation
+- Profit prediction
+- Power BI dashboard
+- Business insights and recommendations
+
 
 ## Author
 Akshad Ganvir
